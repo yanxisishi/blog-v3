@@ -71,14 +71,20 @@ const blogConfig = {
 		enableStyle: true,
 	},
 
+	/** GitHub Discussions 留言，分类 ID 留空时由构建过程查询 */
+	giscus: {
+		repo: 'yanxisishi/blog-v3' as const,
+		repoId: 'R_kgDOR1hQxA',
+		category: 'Announcements',
+		categoryId: 'DIC_kwDOR1hQxM4DNwNI',
+	},
+
 	/** 向 <head> 中添加脚本 */
 	scripts: [
 		// Umami Cloud 统计服务
 		{ 'src': 'https://cloud.umami.is/script.js', 'data-website-id': '728f5694-24b5-48ae-98e5-21ba18e1de04', 'defer': true },
 		// 自己网站的 Cloudflare Insights 统计服务
 		{ 'src': 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "97a4fe32ed8240ac8284e9bffaf03962"}', 'defer': true },
-		// Twikoo 评论系统
-		{ src: 'https://s4.zstatic.net/npm/twikoo@1.7.20/dist/twikoo.min.js', defer: true },
 	],
 
 	/** 文章统计配置 */
@@ -89,12 +95,6 @@ const blogConfig = {
 		 * 多个范围取并集，如 ['posts/%', 'book/%']
 		 */
 		includePaths: [] as string[],
-	},
-
-	/** 自己部署的 Twikoo 服务 */
-	twikoo: {
-		envId: 'https://twikoo.yanxisishi.top',
-		preload: 'https://twikoo.yanxisishi.top',
 	},
 }
 

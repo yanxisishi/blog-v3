@@ -57,8 +57,9 @@ const blogConfigContent = fs.readFileSync('./blog.config.ts', 'utf8')
 	.replace(/timeEstablished: '[^']*'/, `timeEstablished: '${today}'`)
 	.replace(/\n\turl: '[^']*'/, '\n\turl: \'http://localhost:3000/\'')
 	.replace(/\n\tscripts: \[[\s\S]*?\n\t\],/, '\n\tscripts: [],')
-	.replace(/envId: '[^']*'/, 'envId: \'\'')
-	.replace(/preload: '[^']*'/, 'preload: \'\'')
+	.replace(/repo: '[^']*'/, 'repo: \'owner/repo\'')
+	.replace(/repoId: '[^']*'/, 'repoId: \'\'')
+	.replace(/categoryId: '[^']*'/, 'categoryId: \'\'')
 	.replace(/sitenick: '[^']*'/, 'sitenick: blogConfig.title')
 	.replace(/archs: \[[^\]]*\]/, 'archs: [\'Nuxt\']')
 
@@ -106,7 +107,7 @@ log.info(`上线前请修改以下配置：
 - blog.config.ts：title / subtitle / description、author（当前名称：博主，邮箱为空，主页为 /）
 - blog.config.ts：url（当前 http://localhost:3000/），请改为实际访问地址
 - blog.config.ts：author.avatar / favicon（当前 ${placeholderAvatar}），请换成自己的图片
-- blog.config.ts：timeEstablished（当前 ${today}）、scripts / twikoo（当前未启用）
+- blog.config.ts：timeEstablished（当前 ${today}）、scripts / giscus（当前未启用）
 - app/app.config.ts：footer 导航、header.emojiTail、component.stats（birthYear 为 0，年龄已隐藏）
 - content/link.md：申请方式；app/feeds.ts：友链列表（当前仅保留纸鹿摸鱼处）`)
 outro('请参照 README.md 完成后续配置')

@@ -155,13 +155,21 @@ pnpm init-project # 初始化项目配置，输入 confirm 确认
 初始化后头像和图标使用 WeAvatar 首字占位头像（无需邮箱或 MD5），站点地址为 `http://localhost:3000/`。上线前请按终端清单修改：
 
 - 站点与个人配置：
-  - `blog.config.ts` 中的站点信息、Umami 站点统计、Cloudflare Insights 统计、Twikoo 评论服务源。
+  - `blog.config.ts` 中的站点信息、Umami 站点统计、Cloudflare Insights 统计、Giscus 评论配置。
   - `app/app.config.ts` 中的页脚导航、出生年份等（`birthYear: 0` 隐藏年龄）。
   - `content/link.md` 中的友链申请方式、`app/feeds.ts` 中的友链列表。
 
 - 为保证开发体验，需要安装 ESLint、Stylelint 等 VS Code 扩展。如果你不喜欢此项目的格式化风格，可以在 `./eslint.config.mjs` 和 `./.vscode/settings.json` 中调整或者不安装 VS Code 扩展。
 
 - 如果文章 URL 和先前的不相同，可以通过编辑 `redirects.json` 来添加重定向。
+
+### 启用评论
+
+1. 在公开仓库的 Settings → General → Features 中启用 Discussions，给该仓库[安装 Giscus](https://github.com/apps/giscus/installations/new)。
+2. 从 [Giscus 配置页](https://giscus.app/zh-CN)核对 `blog.config.ts` 里的 `giscus.repo` 和 `repoId`。默认使用 Announcements 分类。启动或构建时会自动查询分类 ID，也可直接填写 `categoryId` 以支持离线构建。
+3. 将仓库根目录的 [giscus.json](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#origins) 中的来源改成博客实际域名，保留协议，去掉末尾斜杠。重新构建并部署。
+
+文章和友链页按去掉末尾斜杠的路径分别关联讨论。访客需登录 GitHub 才能发言。未获得分类 ID 时，页面只显示邮件联系入口。切换前请备份旧评论，历史留言不会自动迁移。
 
 ### 创建文章
 
